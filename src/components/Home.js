@@ -1,54 +1,21 @@
-import React, { useState, useEffect, useRef } from "react";
-import { FaChevronDown, FaUserCircle } from "react-icons/fa";
-import API from "../api/api";
-import Swal from "sweetalert2";
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Home.css";
 import Signup from "./Signup";
 import Login from "./Login";
+import Navbar from "./Navbar/Navbar";
 
 function Home() {
+  const navigate = useNavigate();
   const [authMode, setAuthMode] = useState(null); // 'signup', 'login', or null
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [showDropdown, setShowDropdown] = useState(false);
-  const dropdownRef = useRef(null);
+  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
 
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (token) {
       setIsLoggedIn(true);
     }
-
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setShowDropdown(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  const handleLogout = async () => {
-    try {
-      await API.delete("/users/sign_out");
-
-      await Swal.fire({
-        icon: "success",
-        title: "Logged Out",
-        text: "You have been logged out successfully.",
-        timer: 2000,
-        showConfirmButton: false,
-        timerProgressBar: true,
-      });
-
-    } catch (err) {
-      console.error("Logout failed", err);
-    } finally {
-      localStorage.removeItem("token");
-      setIsLoggedIn(false);
-      setShowDropdown(false);
-    }
-  };
 
   const onLoginSuccess = () => {
     setIsLoggedIn(true);
@@ -58,40 +25,13 @@ function Home() {
   return (
     <div>
       <div className="hero">
-        <div className="navbar">
-          <img src="/dinelyt.png" alt="Dinelyt Logo" className="logo-img" />
-          <div className="nav-actions">
-            <span className="nav-link">Add restaurant</span>
-
-            {!isLoggedIn ? (
-              <>
-                <span className="nav-link" onClick={() => setAuthMode("login")}>Log in</span>
-                <span className="nav-link" onClick={() => setAuthMode("signup")}>
-                  Sign up
-                </span>
-              </>
-            ) : (
-              <div
-                className="user-profile"
-                onClick={() => setShowDropdown(!showDropdown)}
-                ref={dropdownRef}
-              >
-                <FaUserCircle className="user-icon" />
-                <span className="user-name">Waseem</span>
-                <FaChevronDown className={`arrow-icon ${showDropdown ? "up" : ""}`} />
-
-                {showDropdown && (
-                  <div className="dropdown-menu">
-                    <div className="dropdown-item">Profile</div>
-                    <div className="dropdown-item">Reviews</div>
-                    <div className="dropdown-item">Settings</div>
-                    <div className="dropdown-item logout" onClick={handleLogout}>Log out</div>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
+        <Navbar
+          mode="transparent"
+          isLoggedIn={isLoggedIn}
+          onLoginClick={() => setAuthMode("login")}
+          onSignupClick={() => setAuthMode("signup")}
+          onLogout={() => setIsLoggedIn(false)}
+        />
 
         <div className="overlay">
           <h1>Dinelyt</h1>
