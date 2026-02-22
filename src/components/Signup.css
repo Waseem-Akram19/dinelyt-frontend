@@ -1,0 +1,250 @@
+/* Prevent overflow everywhere */
+.signup-modal,
+.signup-modal * {
+  box-sizing: border-box;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.modal-overlay.closing {
+  animation: fadeOut 0.3s ease-in forwards;
+}
+
+.signup-modal {
+  width: 420px;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 32px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+  font-family: "Poppins", sans-serif;
+  animation: scaleIn 0.3s ease-out forwards;
+}
+
+.signup-modal.closing {
+  animation: scaleOut 0.3s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleOut {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* Header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.close-btn {
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Inputs */
+.input-group {
+  margin-bottom: 18px;
+}
+
+.signup-modal input[type="text"],
+.signup-modal input[type="email"],
+.signup-modal input[type="password"] {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 6px;
+  border: 1px solid #dcdcdc;
+  font-size: 15px;
+  outline: none;
+  background: #fff;
+  transition: 0.2s;
+}
+
+.signup-modal input:focus {
+  border-color: #ef4f5f;
+}
+
+.signup-modal input.error {
+  border-color: #ef4f5f;
+}
+
+.error-text {
+  font-size: 12px;
+  color: #ef4f5f;
+  margin-top: 6px;
+  display: block;
+}
+
+/* Terms */
+.terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #828282;
+  line-height: 1.4;
+}
+
+.terms p {
+  margin: 0;
+}
+
+.terms input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: #ef4f5f;
+}
+
+.terms span {
+  color: #ef4f5f;
+  cursor: pointer;
+}
+
+.terms span:hover {
+  text-decoration: underline;
+}
+
+/* Create Button */
+.create-btn {
+  width: 100%;
+  height: 52px;
+  margin-top: 22px;
+  border-radius: 6px;
+  border: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.create-btn.disabled {
+  background: #d6d6d6;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+.create-btn:not(.disabled) {
+  background: #ef4f5f;
+  color: white;
+  cursor: pointer;
+}
+
+.create-btn:not(.disabled):hover {
+  background: #e23744;
+}
+
+/* Divider */
+.divider {
+  margin: 24px 0;
+  position: relative;
+  text-align: center;
+}
+
+.divider span {
+  background: #fff;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #999;
+  position: relative;
+  z-index: 1;
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #eee;
+  transform: translateY(-50%);
+}
+
+/* Google Button */
+.google-btn {
+  width: 100%;
+  height: 52px;
+  border-radius: 6px;
+  border: 1px solid #dcdcdc;
+  background: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.google-btn img {
+  width: 18px;
+}
+
+/* Login text */
+.login-text {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.login-text span {
+  color: #ef4f5f;
+  cursor: pointer;
+}
