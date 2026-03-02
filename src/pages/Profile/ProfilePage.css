@@ -1,0 +1,68 @@
+.profile-page-wrapper {
+    background-color: #f8f8f8;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+}
+
+.profile-page-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.header-section {
+    margin-bottom: 30px;
+}
+
+.main-content-section {
+    display: flex;
+    gap: 30px;
+}
+
+.sidebar-col {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+.content-col {
+    flex: 1;
+}
+
+.placeholder-content {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    min-height: 400px;
+    text-align: center;
+    color: #696969;
+}
+
+.profile-footer {
+    margin-top: 60px;
+    padding: 40px 20px;
+    background: white;
+    text-align: center;
+    border-top: 1px solid #e8e8e8;
+}
+
+.profile-footer h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.profile-footer p {
+    color: #9c9c9c;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+    .main-content-section {
+        flex-direction: column;
+    }
+
+    .sidebar-col {
+        width: 100%;
+    }
+}

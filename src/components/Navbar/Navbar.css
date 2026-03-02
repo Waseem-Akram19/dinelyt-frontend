@@ -1,0 +1,333 @@
+.main-navbar {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.main-navbar.white {
+    background: white;
+    height: 72px;
+    border-bottom: 1px solid #e8e8e8;
+    position: sticky;
+    top: 0;
+}
+
+.main-navbar.transparent {
+    background: transparent;
+    height: 80px;
+    position: absolute;
+    top: 0;
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1200px;
+    /* Matching the profile page content width */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    position: relative;
+    /* CRITICAL for absolute logo positioning */
+}
+
+.nav-logo {
+    height: 28px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.white .nav-logo {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 120px;
+    /* Slightly smaller than 160px to fit white navbar better, but still "beautifully" large */
+    width: auto;
+    z-index: 11;
+    transition: transform 0.3s ease;
+}
+
+.white .nav-logo:hover {
+    transform: translateY(-50%) scale(1.05);
+}
+
+.transparent .nav-logo {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 160px;
+    width: auto;
+    z-index: 11;
+    transition: transform 0.3s ease;
+}
+
+.transparent .nav-logo:hover {
+    transform: translateY(-50%) scale(1.05);
+}
+
+.nav-logo:hover {
+    transform: scale(1.05);
+}
+
+/* Search Bar */
+.nav-center {
+    flex: 1;
+    max-width: 600px;
+    margin: 0 20px;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    height: 48px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.location-box {
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    cursor: pointer;
+    position: relative;
+    min-width: 140px;
+}
+
+.icon-marker {
+    color: #ef4f5f;
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.current-loc {
+    font-size: 14px;
+    color: #4f4f4f;
+    flex: 1;
+}
+
+.icon-arrow {
+    font-size: 12px;
+    color: #4f4f4f;
+    margin-left: 10px;
+    transition: transform 0.2s;
+}
+
+.icon-arrow.up {
+    transform: rotate(180deg);
+}
+
+.search-divider {
+    width: 1px;
+    height: 20px;
+    background: #cfcfcf;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding: 0 15px;
+}
+
+.icon-search {
+    color: #828282;
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 15px;
+    color: #1c1c1c;
+}
+
+/* Location Dropdown */
+.location-dropdown {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 300px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    padding: 10px 0;
+    z-index: 1100;
+}
+
+.loc-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    gap: 15px;
+    transition: background 0.2s;
+}
+
+.loc-item:hover {
+    background: #f8f8f8;
+}
+
+.loc-icon-red {
+    color: #ef4f5f;
+    font-size: 18px;
+}
+
+.loc-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.loc-title {
+    font-size: 15px;
+    color: #ef4f5f;
+    font-weight: 400;
+}
+
+.loc-subtitle {
+    font-size: 12px;
+    color: #9c9c9c;
+}
+
+.add-address {
+    border-top: 1px solid #efefef;
+    margin-top: 5px;
+}
+
+/* Right Side - Profile */
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.nav-actions-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.add-res-link {
+    font-weight: 300;
+    font-size: 18px;
+}
+
+.transparent .add-res-link {
+    color: white;
+}
+
+.auth-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: 300;
+}
+
+.transparent .nav-link {
+    color: white;
+}
+
+.user-profile-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    position: relative;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.user-profile-nav:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.transparent .user-profile-nav:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.user-avatar-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-icon-svg {
+    font-size: 32px;
+    color: #e0e0e0;
+}
+
+.user-name-text {
+    font-size: 16px;
+    font-weight: 300;
+    color: #1c1c1c;
+}
+
+.transparent .user-name-text {
+    color: white;
+}
+
+.arrow-icon-small {
+    font-size: 12px;
+    transition: transform 0.2s;
+    color: #1c1c1c;
+}
+
+.transparent .arrow-icon-small {
+    color: white;
+}
+
+.arrow-icon-small.up {
+    transform: rotate(180deg);
+}
+
+/* Profile Dropdown */
+.profile-dropdown-menu {
+    position: absolute;
+    top: 120%;
+    right: 0;
+    background: white;
+    width: 200px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    padding: 8px 0;
+    z-index: 1000;
+}
+
+.dropdown-item {
+    padding: 12px 20px;
+    color: #4f4f4f;
+    font-size: 15px;
+    transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+    background: #f8f8f8;
+}
+
+.dropdown-item.logout {
+    border-top: 1px solid #eee;
+    margin-top: 5px;
+    padding-top: 15px;
+}
+
+@media (max-width: 900px) {
+    .nav-center {
+        display: none;
+    }
+}
